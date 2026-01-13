@@ -1,0 +1,53 @@
+[
+    {
+        "term": "embodiment",
+        "size": 30
+    },
+    {
+        "term": "cornerstone",
+        "size": 25
+    },
+    {
+        "term": "mention",
+        "size": 25
+    },
+    {
+        "term": "underpin",
+        "definition": "to support or form the basis of something",
+        "size": 35
+    },
+    {
+        "term": "capacity",
+        "definition": "ability",
+        "size": 30
+    },
+    {
+        "term": "attentive",
+        "definition": "to pay attention to something",
+        "size": 30
+    },
+    {
+        "term": "introspection",
+        "definition": "内省",
+        "size": 35
+    },
+    {
+        "term": "under-explored",
+        "size": 30
+    },
+    {
+        "term": "quantitative",
+        "definition": "量化的",
+        "size": 40
+    },
+    {
+        "term": "constitute",
+        "definition": "组成，构成",
+        "size": 30
+    },
+    {
+        "term":"consent",
+        "definition": "同意， 支持",
+        "size": 30
+    }
+]

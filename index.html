@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Interactive Word Cloud</title>
+        <!-- Load CSS to apply styles in this web-page -->
+        <link rel="stylesheet" href="style.css" />
+        <!-- Load D3.js and d3-cloud library-->
+        <script src="https://d3js.org/d3.v7.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/d3-cloud/1.2.5/d3.layout.cloud.min.js"></script>
+    </head>
+    <body>
+        <!-- Word CLoud will be placed here -->
+        <div id="app">
+            <div id="cloud-container"></div>
+            <div id="control-panel">
+                <button id="save-btn">Save</button>
+                <button id="load-btn">Load</button>
+                <button id="relayout-btn">Reset</button>
+                <button id="export-png-btn">Export PNG</button>
+                
+                <label>Padding-slider:
+                    <input type="range" id="padding-slider" min="0" max="10" value="5">
+                </label>
+
+                <label>Rotation:
+                    <select id="rotation-mode">
+                        <option value="none">None</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                    <span id="angle-inputs" style="display:none;">
+                        <input type="number" id="min-angle" value="-90" size="4"> ~
+                        <input type="number" id="max-angle" value="90" size="4"
+                    </span>
+                </label>
+
+                <label>Shape:
+                    <select id="shape">
+                        <option value="rect">Rect</option>
+                        <option value="circle">Circle</option>
+                        <option value="ellipse">Ellipse</option>
+                        <option value="heart">Heart</option>
+                    </select>
+                </label>
+
+                <label>Source:
+                    <select id="dataset-select">
+                        <option value="animals">Animals</option>
+                        <option value="words">Words</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </label>
+
+                <label>wdColor:
+                    <select id="wd-color-mode">
+                        <option value="default">Random</option>
+                        <option value="warm">Warm</option>
+                        <option value="cold">Cold</option>
+                        <option value="gray">Gray</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                    <input type="color" id="custom-wd-color-picker" value="#93bfe1" style="display:none;">
+                </label>
+
+                <div id="custom-params" style="display:none;">
+                    <label>Range color-value
+                        <select id="gradient-type">
+                            <option value="random">by-chance</option>
+                            <option value="size">by-size</option>
+                        </select>
+                    </label>
+                    <label>Gradient Range:
+                        <input type="range" id="gradient-range" min="0" max="0.3" step="0.01" value="0.2">
+                        <span id="range-value">0.2</span>
+                    </label>
+                </div>
+
+                <label>bgColor:
+                    <select id="bg-color-mode">
+                        <option value="white">White</option>
+                        <option value="dark">Dark</option>
+                        <option value="warm-bg">Warm Dark</option>
+                        <option value="cold-bg">Cold Dark</option>
+                        <option value="gray-bg">Gray Dark</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                    <input type="color" id="custom-bg-color-picker" value="#fff" style="display:none;">
+                </label>
+
+                <label>Canvas Size:
+                    <select id="size-preset">
+                        <option value="1800x1200">Default (1800x1200)</option>
+                        <option value="1920x1080">Full HD (16:9)</option>
+                        <option value="1080x1080">Square (1:1)</option>
+                        <option value="1080x1920">Story (9:16)</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </label>
+
+                <div id="custom-size-inputs" style="display: none; margin-top: 5px;">
+                    W: <input type="number" id="custom-w" value="1800" style="width: 60px;">
+                    H: <input type="number" id="custom-h" value="1200" style="width: 60px;">
+                    <button id="apply-size-btn">Apply</button>
+                </div>
+
+                <div style="border-left: 1px solid #ccc; padding-left: 10px;">
+                    <label>Text Extract:
+                        <input type="text" id="text-extract-input" placeholder="Paste your text here..." style="width: 200px;">
+                        <button id="extract-btn">Extract</button>
+                    </label>
+                </div>
+            </div>
+        </div>
+        
+        <script src="script.js">
+        </script>
+    </body>
+</html>
